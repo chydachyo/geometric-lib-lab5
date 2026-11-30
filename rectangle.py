@@ -12,7 +12,7 @@ def area(a, b):
         Пример вызова:
             area(4, 5)
     '''
-    return 2 * (a + b)
+    return a * b
 
 def perimeter(a, b):
     '''
@@ -28,4 +28,4 @@ def perimeter(a, b):
         Пример вызова:
             perimeter(4, 5)
     '''
-    return a + b
+    return 2 * (a+b)

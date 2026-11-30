@@ -1,0 +1,33 @@
+name: Unit tests
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test-ubuntu:
+    name: Unit tests (ubuntu-latest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Run unit tests
+        run: python -B -m unittest -v tests
+
+  test-windows:
+    name: Unit tests (windows-latest)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Run unit tests
+        run: python -B -m unittest -v tests
